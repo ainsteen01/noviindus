@@ -13,6 +13,7 @@ class PatientRepository {
         'Content-Type': 'application/json',
       },
     );
+    print("fetPatientList ${request.statusCode}");
 if(request.statusCode == 200){
   return PatientDataList(PatientSuccessModel.fromJson(jsonDecode(request.body)));
 }else{

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:noviindus/bloc/login_bloc/login_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:noviindus/bloc/model/login_model/login_model.dart';
+import 'package:noviindus/presentation/home_page.dart';
 
 import '../shared_data.dart';
 
@@ -41,24 +41,50 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocListener<LoginBloc, LoginState>(
 
       listener: (BuildContext context, LoginState state) {
-        if(state is LoginLoaderState){
-          showProgressDialog(context);
-        }else{
-          Navigator.pop(context);
-        }
-        if(state is LoginSuccessState){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.loginSuccessModel.loginSuccess.message)));
-          data.saveToken(state.loginSuccessModel.loginSuccess.token);
-        }
-       else if(state is LoginFailsState){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.loginFail.loginFail.message)));
-        }
-       else if(state is LoginFieldError){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.toString())));
 
+        if (state is LoginLoaderState) {
+          showProgressDialog(context);
         }
+
+        else if (state is LoginSuccessState) {
+
+          if (Navigator.canPop(context)) {
+            Navigator.pop(context);
+          }
+
+          ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.loginSuccessModel.loginSuccess.message))
+          );
+          data.saveToken(state.loginSuccessModel.loginSuccess.token);
+
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context)=> HomePage())
+          );
+        }
+
+        else if (state is LoginFailsState) {
+
+          if (Navigator.canPop(context)) {
+            Navigator.pop(context);
+          }
+
+          ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.loginFail.loginFail.message))
+          );
+        }
+        else if (state is LoginFieldErrorState) {
+          if (Navigator.canPop(context)) {
+            Navigator.pop(context);
+          }
+          ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.error))
+          );
+        }
+        // For any other state, do nothing
       },
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         backgroundColor: Colors.white,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

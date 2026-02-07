@@ -10,10 +10,10 @@ class PatientSuccessModel {
   });
 
   factory PatientSuccessModel.fromJson(Map<String, dynamic> json) => PatientSuccessModel(
-    status: json['status'],
-    message: json['message'],
+    status: json['status'] ?? false,
+    message: json['message'] ?? '',
     patient: List<Patient>.from(
-        json['patient'].map((x) => Patient.fromJson(x))),
+        (json['patient'] ?? []).map((x) => Patient.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -32,7 +32,7 @@ class Patient {
   final String name;
   final String phone;
   final String address;
-  final dynamic price; // Could be null or different type
+  final dynamic price;
   final int totalAmount;
   final int discountAmount;
   final int advanceAmount;
@@ -63,30 +63,30 @@ class Patient {
   });
 
   factory Patient.fromJson(Map<String, dynamic> json) => Patient(
-    id: json['id'],
+    id: json['id'] ?? 0,
     patientdetailsSet: List<PatientDetail>.from(
-        json['patientdetails_set'].map((x) => PatientDetail.fromJson(x))),
-    branch: Branch.fromJson(json['branch']),
-    user: json['user'],
-    payment: json['payment'],
-    name: json['name'],
-    phone: json['phone'],
-    address: json['address'],
+      (json['patientdetails_set'] ?? []).map((x) => PatientDetail.fromJson(x)),
+    ),
+    branch: Branch.fromJson(json['branch'] ?? {}),
+    user: json['user']?.toString() ?? '',
+    payment: json['payment']?.toString() ?? '',
+    name: json['name']?.toString() ?? '',
+    phone: json['phone']?.toString() ?? '',
+    address: json['address']?.toString() ?? '',
     price: json['price'],
-    totalAmount: json['total_amount'],
-    discountAmount: json['discount_amount'],
-    advanceAmount: json['advance_amount'],
-    balanceAmount: json['balance_amount'],
-    dateNdTime: DateTime.parse(json['date_nd_time']),
-    isActive: json['is_active'],
-    createdAt: DateTime.parse(json['created_at']),
-    updatedAt: DateTime.parse(json['updated_at']),
+    totalAmount: json['total_amount'] ?? 0,
+    discountAmount: json['discount_amount'] ?? 0,
+    advanceAmount: json['advance_amount'] ?? 0,
+    balanceAmount: json['balance_amount'] ?? 0,
+    dateNdTime: DateTime.tryParse(json['date_nd_time']?.toString() ?? '') ?? DateTime.now(),
+    isActive: json['is_active'] ?? false,
+    createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ?? DateTime.now(),
+    updatedAt: DateTime.tryParse(json['updated_at']?.toString() ?? '') ?? DateTime.now(),
   );
 
   Map<String, dynamic> toJson() => {
     'id': id,
-    'patientdetails_set':
-    List<dynamic>.from(patientdetailsSet.map((x) => x.toJson())),
+    'patientdetails_set': List<dynamic>.from(patientdetailsSet.map((x) => x.toJson())),
     'branch': branch.toJson(),
     'user': user,
     'payment': payment,
@@ -110,8 +110,8 @@ class PatientDetail {
   final String male;
   final String female;
   final int patient;
-  final int? treatment; // Could be null
-  final String? treatmentName; // Could be null
+  final int? treatment;
+  final String? treatmentName;
 
   PatientDetail({
     required this.id,
@@ -123,12 +123,12 @@ class PatientDetail {
   });
 
   factory PatientDetail.fromJson(Map<String, dynamic> json) => PatientDetail(
-    id: json['id'],
-    male: json['male'],
-    female: json['female'],
-    patient: json['patient'],
+    id: json['id'] ?? 0,
+    male: json['male']?.toString() ?? '0',
+    female: json['female']?.toString() ?? '0',
+    patient: json['patient'] ?? 0,
     treatment: json['treatment'],
-    treatmentName: json['treatment_name'],
+    treatmentName: json['treatment_name']?.toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -165,15 +165,15 @@ class Branch {
   });
 
   factory Branch.fromJson(Map<String, dynamic> json) => Branch(
-    id: json['id'],
-    name: json['name'],
-    patientsCount: json['patients_count'],
-    location: json['location'],
-    phone: json['phone'],
-    mail: json['mail'],
-    address: json['address'],
-    gst: json['gst'],
-    isActive: json['is_active'],
+    id: json['id'] ?? 0,
+    name: json['name']?.toString() ?? '',
+    patientsCount: json['patients_count'] ?? 0,
+    location: json['location']?.toString() ?? '',
+    phone: json['phone']?.toString() ?? '',
+    mail: json['mail']?.toString() ?? '',
+    address: json['address']?.toString() ?? '',
+    gst: json['gst']?.toString() ?? '',
+    isActive: json['is_active'] ?? false,
   );
 
   Map<String, dynamic> toJson() => {
