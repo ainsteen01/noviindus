@@ -42,16 +42,15 @@ class _HomePageState extends State<HomePage> {
       );
     });
   }
+
   @override
 
    Widget build(BuildContext context) {
      return Scaffold(
+       backgroundColor: Colors.white,
        body: RefreshIndicator(
          onRefresh: () async {
-           // Trigger refresh event
            context.read<PatientBloc>().add(FetchPatientEvent(tok));
-
-           // Wait a bit for the refresh
            await Future.delayed(const Duration(seconds: 1));
          },
          child: Column(
@@ -97,68 +96,74 @@ class _HomePageState extends State<HomePage> {
                                );
                              },
                              child: Container(
-                               padding: const EdgeInsets.all(10),
+                               padding: const EdgeInsets.all(16),
                                decoration: BoxDecoration(
-                                 borderRadius: BorderRadius.circular(10),
                                  color: Colors.white,
+                                 borderRadius: BorderRadius.circular(12),
                                  boxShadow: [
                                    BoxShadow(
                                      color: Colors.black12,
-                                     blurRadius: 2,
-                                     spreadRadius: 7,
+                                     blurRadius: 6,
+                                     spreadRadius: 2,
                                    ),
                                  ],
                                ),
                                child: Column(
-                                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                 mainAxisSize: MainAxisSize.min,
                                  children: [
                                    Text(
                                      patients[index].name,
                                      style: const TextStyle(
                                        color: Colors.blue,
-                                       fontWeight: FontWeight.w800,
-                                       fontSize: 17,
+                                       fontWeight: FontWeight.bold,
+                                       fontSize: 18,
                                      ),
                                    ),
-                                   Row(
-                                     children: [
-                                       const Icon(Icons.call, color: Colors.red),
-                                       Text(patients[index].phone),
-                                     ],
+                                   const SizedBox(height: 8),
+                                   _InfoRow(
+                                     icon: Icons.call,
+                                     iconColor: Colors.red,
+                                     text: patients[index].phone,
                                    ),
-                                   Row(
-                                     children: [
-                                       const Icon(Icons.location_on_sharp,
-                                           color: Colors.red),
-                                       Text(patients[index].address),
-                                     ],
+
+                                   _InfoRow(
+                                     icon: Icons.location_on_sharp,
+                                     iconColor: Colors.red,
+                                     text: patients[index].address,
                                    ),
-                                   Row(
-                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                     crossAxisAlignment: CrossAxisAlignment.start,
-                                     children: [
-                                       Text("Total : ${patients[index].totalAmount}"),
-                                       Text("Balance : ${patients[index].balanceAmount}"),
-                                     ],
-                                   ),
-                                   Text(patients[index].payment),
+
+                                   const SizedBox(height: 8),
                                    Row(
                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                      children: [
-                                       const Spacer(flex: 1),
-                                       const Text(
-                                         "View details",
-                                         style: TextStyle(
-                                           color: Colors.black,
-                                           fontWeight: FontWeight.w700,
-                                         ),
+                                       Text("Total: ${patients[index].totalAmount}"),
+                                       Text("Balance: ${patients[index].balanceAmount}"),
+                                     ],
+                                   ),
+
+                                   const SizedBox(height: 4),
+                                   Text(
+                                     patients[index].payment,
+                                     style: const TextStyle(
+                                       fontWeight: FontWeight.w500,
+                                     ),
+                                   ),
+
+                                   const SizedBox(height: 8),
+                                   Align(
+                                     alignment: Alignment.centerRight,
+                                     child: Text(
+                                       "View details",
+                                       style: TextStyle(
+                                         color: Colors.black87,
+                                         fontWeight: FontWeight.w700,
                                        ),
-                                     ],
+                                     ),
                                    ),
                                  ],
                                ),
-                             ),
+                             )
                            ),
                          );
                        },
@@ -201,4 +206,35 @@ class _HomePageState extends State<HomePage> {
        ),
      );
    }
+
+}
+class _InfoRow extends StatelessWidget {
+  final IconData icon;
+  final Color iconColor;
+  final String text;
+
+  const _InfoRow({
+    required this.icon,
+    required this.iconColor,
+    required this.text,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Icon(icon, color: iconColor, size: 20),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              style: const TextStyle(fontSize: 14),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

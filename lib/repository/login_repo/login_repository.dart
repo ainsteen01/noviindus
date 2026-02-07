@@ -1,9 +1,11 @@
 import 'dart:convert';
 
-import 'package:noviindus/bloc/model/login_model/login_success_model.dart';
-import '../../bloc/model/login_model/login_fail_model.dart';
-import '../../bloc/model/login_model/login_model.dart';
+
 import 'package:http/http.dart'as http;
+
+import '../../model/login_model/login_fail_model.dart';
+import '../../model/login_model/login_model.dart';
+import '../../model/login_model/login_success_model.dart';
 class LoginRepository {
 
   Future<LoginModel> validateLogin(String name , String psw) async {

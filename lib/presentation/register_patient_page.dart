@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:noviindus/bloc/branch_bloc/branch_bloc.dart';
-import 'package:noviindus/bloc/model/branch_model/branch_success_model.dart';
 import 'package:noviindus/bloc/treatment_bloc/treatment_bloc.dart';
 import 'package:noviindus/bloc/update_bloc/update_bloc.dart';
 
+import '../model/branch_model/branch_success_model.dart';
 import '../shared_data.dart';
 
 class RegisterPatientScreen extends StatefulWidget {
@@ -160,6 +160,19 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
       ),
     );
   }
+  void showProgressDialog(BuildContext context){
+    showDialog(context: context, builder: (context){
+      return AlertDialog(
+        title: Row(
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(width: 30,),
+            Text("Please wait....", style: TextStyle(fontSize: 15),)
+          ],
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -167,6 +180,22 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
       listeners: [
         BlocListener<UpdateBloc, UpdateState>(
           listener: (BuildContext context, UpdateState state) {
+            if(state is PatientUpdateLoaderState){
+              showProgressDialog(context);
+            }else if(state is PatientUpdateSuccessState){
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              }
+              ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(state.patientDataList.patientUpdate.message)));
+              Navigator.pop(context);
+            }else if(state is PatientUpdateFailsState){
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              }
+            }
+
+
             if (state is PatientUpdateFieldErrorState) {
               print(state.error);
             }
@@ -330,9 +359,7 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
         padding: const EdgeInsets.all(16),
         child: BlocBuilder<TreatmentBloc, TreatmentState>(
           builder: (context, state) {
-            if (state is! TreatmentSuccessState) {
-              return const SizedBox();
-            }
+            if (state is! TreatmentSuccessState) return const SizedBox();
 
             final treatments =
                 state.treatmentSuccess.treatmentsSuccessResponse.treatments;
@@ -359,23 +386,25 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
                         color: Colors.green[700],
                       ),
                     ),
+                    value: isSelected,
                     activeColor: Colors.blue,
                     checkColor: Colors.white,
-                    value: isSelected,
                     onChanged: (val) {
                       setState(() {
                         if (val == true) {
+                          maleTreatments.clear();
                           maleTreatments.add(t.id);
                         } else {
                           maleTreatments.remove(t.id);
                         }
+
                         calculateTotalFromTreatments();
                       });
                     },
                   );
                 }),
 
-                const Divider(height: 32),
+                const SizedBox(height: 16),
 
                 const Text(
                   'Female Treatments',
@@ -396,16 +425,18 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
                         color: Colors.pink[700],
                       ),
                     ),
+                    value: isSelected,
                     activeColor: Colors.pink,
                     checkColor: Colors.white,
-                    value: isSelected,
                     onChanged: (val) {
                       setState(() {
                         if (val == true) {
+                          femaleTreatments.clear();
                           femaleTreatments.add(t.id);
                         } else {
                           femaleTreatments.remove(t.id);
                         }
+
                         calculateTotalFromTreatments();
                       });
                     },
@@ -414,7 +445,7 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
 
                 const SizedBox(height: 16),
                 Container(
-                  padding: EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: Colors.grey[100],
                     borderRadius: BorderRadius.circular(8),
@@ -423,14 +454,14 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Total: ${maleTreatments.length + femaleTreatments.length}',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        'Total Selected: ${maleTreatments.length + femaleTreatments.length}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Text(
                         'Amount: ₹${totalCtrl.text}',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Colors.green,
+                          color: Colors.green[700],
                           fontSize: 16,
                         ),
                       ),
@@ -444,6 +475,7 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
       ),
     );
   }
+
 
   Widget buildPaymentMethod() {
     return Card(

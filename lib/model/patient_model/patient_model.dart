@@ -1,4 +1,5 @@
-import 'package:noviindus/bloc/model/patient_model/patient_model_success.dart';
+
+import 'package:noviindus/model/patient_model/patient_model_success.dart';
 
 sealed class PatientModel {}
 

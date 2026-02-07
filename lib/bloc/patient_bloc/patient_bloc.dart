@@ -1,8 +1,8 @@
 
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../model/patient_model/patient_model.dart';
 import '../../repository/patient_repository/patient_repository.dart';
-import '../model/patient_model/patient_model.dart';
 part 'patient_state.dart';
 part 'patient_event.dart';
 

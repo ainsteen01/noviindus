@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../../bloc/model/treatment_model/treatment_model.dart';
-import '../../bloc/model/treatment_model/treatment_success_model.dart';
+import '../../model/treatment_model/treatment_model.dart';
+import '../../model/treatment_model/treatment_success_model.dart';
 
 class TreatmentRepo {
 
@@ -19,7 +19,7 @@ class TreatmentRepo {
     if (request.statusCode == 200) {
       return TreatmentSuccess(
         TreatmentsSuccessResponse.fromJson(jsonDecode(request.body)),
-        <int>{}, // ✅ empty Set for selected treatments
+        <int>{},
       );
     } else {
       return TreatmentFail("Failed");

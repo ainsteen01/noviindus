@@ -1,4 +1,5 @@
-import 'package:noviindus/bloc/model/treatment_model/treatment_success_model.dart';
+
+import 'package:noviindus/model/treatment_model/treatment_success_model.dart';
 
 sealed class TreatmentModel {}
 

@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
-import '../../bloc/model/pasient_update_model/patient_update_model.dart';
-import '../../bloc/model/pasient_update_model/patient_update_success.dart';
+import '../../model/pasient_update_model/patient_update_model.dart';
+import '../../model/pasient_update_model/patient_update_success.dart';
 
 class UserUpdateRepository {
   Future<PatientUpdateModel> updateUser({
@@ -43,7 +43,7 @@ class UserUpdateRepository {
 
     request.fields['id'] = '3716';
     request.fields['name'] = name;
-    request.fields['excecutive'] = executive;
+    request.fields['excecutive'] = "33";
     request.fields['payment'] = payment;
     request.fields['phone'] = phone;
     request.fields['address'] = address;
@@ -62,7 +62,8 @@ class UserUpdateRepository {
     try {
       final response = await request.send();
       final responseBody = await response.stream.bytesToString();
-
+print(responseBody);
+print(maleString);
       if (response.statusCode == 200) {
         try {
           final jsonData = jsonDecode(responseBody);

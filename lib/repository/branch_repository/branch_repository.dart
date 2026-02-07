@@ -1,9 +1,10 @@
 import 'dart:convert';
 
-import '../../bloc/model/branch_model/branch_model.dart';
 import 'package:http/http.dart' as http;
 
-import '../../bloc/model/branch_model/branch_success_model.dart';
+import '../../model/branch_model/branch_model.dart';
+import '../../model/branch_model/branch_success_model.dart';
+
 class BranchRepository {
 
   Future<BranchModel> fetchBranch(String token) async {

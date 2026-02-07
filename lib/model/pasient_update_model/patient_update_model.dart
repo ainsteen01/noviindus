@@ -1,4 +1,4 @@
-import 'package:noviindus/bloc/model/pasient_update_model/patient_update_success.dart';
+import 'package:noviindus/model/pasient_update_model/patient_update_success.dart';
 
 sealed class PatientUpdateModel {}
 

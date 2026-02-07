@@ -1,7 +1,8 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:noviindus/repository/update_patient_repo/update_patient_repo.dart';
-import '../model/pasient_update_model/patient_update_model.dart';
+
+import '../../model/pasient_update_model/patient_update_model.dart';
 part 'update_state.dart';
 part 'update_event.dart';
 class UpdateBloc extends Bloc<UpdateEvent, UpdateState> {

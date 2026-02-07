@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../model/branch_model/branch_model.dart';
 import '../../repository/branch_repository/branch_repository.dart';
-import '../model/branch_model/branch_model.dart';
 
 part  'branch_event.dart';
 part 'branch_state.dart';

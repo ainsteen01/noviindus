@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:noviindus/repository/login_repo/login_repository.dart';
 
-import '../model/login_model/login_model.dart';
+import '../../model/login_model/login_model.dart';
 
 part  'login_state.dart';
 part  'login_event.dart';

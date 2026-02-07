@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../model/treatment_model/treatment_model.dart';
 import '../../repository/treatment_repo/treatment_repo.dart';
-import '../model/treatment_model/treatment_model.dart';
 
 part 'treatment_event.dart';
 part 'treatment_state.dart';
